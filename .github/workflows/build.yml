@@ -1,4 +1,4 @@
-name: Unzip Project
+name: Unzip Parts
 
 on:
   push:
@@ -11,14 +11,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip archive
+      - name: Unzip all parts
         run: |
-          unzip -o "*.zip" -d .
-          
+          for f in *.zip; do
+            if [ -f "$f" ]; then
+              echo "Unzipping $f..."
+              unzip -o "$f" -d .
+            fi
+          done
+
       - name: Commit and push
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add .
-          git commit -m "Unzipped project files" || echo "No changes"
+          git commit -m "Unzipped parts" || echo "No changes"
           git push
