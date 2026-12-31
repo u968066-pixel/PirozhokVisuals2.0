@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip all parts
+      - name: Unzip all zip files
         run: |
           for f in *.zip; do
             if [ -f "$f" ]; then
@@ -25,5 +25,5 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add .
-          git commit -m "Unzipped parts" || echo "No changes"
+          git commit -m "Unzipped files" || echo "No changes"
           git push
